@@ -22,7 +22,7 @@ html{
 }
 
 .shadow{
-    box-shadow: 1px 6px 6px -2px rgba(0,0,0,0.10);
+    box-shadow: 1px 6px 6px -2px rgba(74,50,40,0.14);
 }
 
 .rotate45{
@@ -35,11 +35,12 @@ h1, h2, h4{
 }
 
 h3{
+    font-family: var(--font-head);
     margin-bottom: var(--spacing-s);
 }
 
 h1, h2{
-    color: var(--rose-500);
+    color: var(--primary);
 }
 
 h3, h4{
@@ -67,25 +68,38 @@ p, span, li, a{
 .btn{
     padding: var(--spacing);
     font-size: var(--spacing);
-    border: 1px solid var(--cocoa-800);
+    border: 2px solid var(--primary);
+    background-color: transparent;
+    color: var(--primary);
+    font-weight: 700;
     border-radius: var(--radius-m);
     cursor: pointer;
     box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0);
-    transition: transform 0.3s ease-in, box-shadow 0.3s ease-in;
+    transition: transform 0.3s ease-in, box-shadow 0.3s ease-in, background-color 0.3s ease-in, color 0.3s ease-in;
     margin: var(--spacing-m);
 }
 
 .btn:hover{
     transform: translateY(-2px);
-    box-shadow: 0px 5px 15px -8px #000000;
+    box-shadow: 0px 6px 16px -8px rgba(74,50,40,0.5);
+}
+
+.btn:not(.btn-accent):not(.btn-principal):hover{
+    background-color: var(--primary);
+    color: var(--cream-50);
 }
 
 .btn-principal{
-    background-color: var(--rose-500);
-    border: 2px solid var(--rose-500);
+    background-color: var(--primary);
+    border: 2px solid var(--primary);
     box-shadow: var(--shadow-sm);
-    color: var(--cream-100);
+    color: var(--cream-50);
     font-weight: 700;
+}
+
+.btn-principal:hover{
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
 }
 
 .btn-accent{
@@ -132,10 +146,17 @@ p, span, li, a{
   --radius: 30px;
   --radius-m: 35px;
 
-  --bg: var(--cream-50);
-  --text: var(--cocoa-800);
-  --border:var(--cream-300);
-  --accent: #FBC937;
+  /* Papéis das cores (60% creme / 30% rosa / 10% amarelo) */
+  --bg: var(--cream-50);              /* fundo da página */
+  --surface: var(--cream-100);        /* cards */
+  --surface-soft: var(--rose-100);    /* painéis suaves */
+  --text: var(--cocoa-800);           /* texto (cacau) */
+  --text-soft: var(--cocoa-600);
+  --border: var(--rose-200);          /* bordas suaves */
+  --primary: var(--rose-600);         /* títulos, botões, links (contraste AA) */
+  --primary-hover: var(--rose-700);
+  --deep: var(--rose-700);            /* único bloco escuro: emergência */
+  --accent: #FBC937;                  /* só CTA e destaques pontuais */
 
   --font-head:"Noto Serif", Georgia, "Times New Roman", serif;
   --font-body:"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -148,6 +169,18 @@ body{
     width: 100%;
     overflow-x: hidden;
     background-color: var(--bg);
+    background-image: linear-gradient(180deg, var(--rose-50) 0, var(--bg) 640px);
+    background-repeat: no-repeat;
+}
+
+::selection{
+    background: var(--rose-200);
+    color: var(--text);
+}
+
+a:focus-visible, button:focus-visible{
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
 }
 
 nav{
@@ -155,6 +188,8 @@ nav{
     flex-direction: row;
     justify-content: space-around;
     padding: var(--spacing);
+    background-color: var(--cream-50);
+    border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-md);
 }
 
@@ -170,6 +205,14 @@ ul, li, a{
 
 ul{
     gap: var(--spacing-m);
+}
+
+nav a{
+    transition: color 0.2s ease;
+}
+
+nav a:hover{
+    color: var(--primary);
 }
 
 /*
@@ -232,13 +275,15 @@ ul{
     justify-content: center;
     border: none;
     border-radius: 100%;
-    background-color: var(--rose-300);
-    color: var(--cream-100);
+    background-color: var(--rose-500);
+    color: var(--cream-50);
     box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .seta:hover{
-    background-color: var(--rose-500);
+    background-color: var(--primary);
 }
 
 .anterior{ left: 0; }
@@ -258,11 +303,11 @@ ul{
     padding: 0;
     border: none;
     border-radius: 100%;
-    background-color: var(--rose-200);
+    background-color: var(--rose-300);
 }
 
 .bolinha.ativa{
-    background-color: var(--rose-500);
+    background-color: var(--primary);
 }
 /*
 ==========================
@@ -274,7 +319,7 @@ ul{
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    background-color: var(--cocoa-800);
+    background-color: var(--deep);
     padding: var(--spacing-m);
     border-radius: var(--radius);
 }
@@ -295,24 +340,27 @@ ul{
     align-items: center;
     text-align: center;
     padding: var(--spacing-m);
-    border: 2px solid var(--accent);
+    border: 1px solid var(--rose-200);
+    border-top: 5px solid var(--accent);
     border-radius: var(--radius);
-    background-color: var(--cream-100);
+    background-color: var(--surface);
     box-shadow: var(--shadow-sm);
 }
 
 .card-numeros:hover{
-    box-shadow: 0px 5px 15px -8px #000000;
+    box-shadow: 0px 6px 16px -8px rgba(74,50,40,0.5);
 }
 
 .card-numeros h3{
     font-size: var(--spacing-xm);
     font-weight: 700;
+    color: var(--primary);
 }
 
 .fechar{
     font-weight: 800;
     width: var(--spacing-xg);
+    color: var(--primary);
 }
 
 /*
@@ -325,13 +373,21 @@ iframe{
     border-radius: var(--radius) !important;
 }
 
+/* Faixas de fundo com largura total: cada seção define sua cor em --faixa */
+.sobre, .cta{
+    background-color: var(--faixa);
+    box-shadow: 0 0 0 100vmax var(--faixa);
+    clip-path: inset(0 -100vmax);
+}
+
 .sobre{
-    padding: var(--spacing);
+    --faixa: var(--rose-100);
+    padding: var(--spacing-xg) var(--spacing);
     text-align: justify;
 }
 
 .sobre-video{
-    background-color: var(--rose-100);
+    background-color: var(--cream-50);
     padding: var(--spacing);
     border-radius: var(--radius);
 }
@@ -384,24 +440,32 @@ iframe{
 ==========================
 */
 
+.social{
+    padding: var(--spacing-xg) 0;
+}
+
 .social h2{
     padding: 0 var(--spacing);
 }
 
 .eventos{
-    background-color: var(--cocoa-800);
+    background-color: var(--surface-soft);
     padding: var(--spacing-m);
     margin: var(--spacing);
     gap: var(--spacing);
     border-radius: var(--radius);
 }
 
-.eventos h3, .eventos span{
-    color: var(--cream-100);
+.eventos h3{
+    color: var(--primary);
+}
+
+.eventos span{
+    color: var(--text);
 }
 
 .card-eventos{
-    border-bottom: 1px solid var(--cream-100);
+    border-bottom: 1px solid var(--rose-300);
     padding-bottom: var(--spacing-s);
     margin-bottom: var(--spacing);
 }
@@ -417,13 +481,17 @@ iframe{
     display: flex;
     justify-content: flex-start;
     padding: var(--spacing);
-    border: 1px solid var(--cocoa-800);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
+    background-color: var(--surface);
     box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .card-redes:hover{
     box-shadow: var(--shadow-md);
+    border-color: var(--rose-300);
+    transform: translateY(-2px);
 }
 
 .card-redes img{
@@ -467,7 +535,7 @@ iframe{
     display: flex;
     flex-direction: column;
     gap: var(--spacing-m);
-    background-color: var(--rose-100);
+    background-color: var(--cream-50);
     padding: var(--spacing-m);
     border-radius: var(--radius);
     text-align: center;
@@ -479,10 +547,16 @@ iframe{
     justify-content: space-between;
     padding: var(--spacing);
     border-radius: var(--radius);
-    border: 1px solid var(--cocoa-600);
-    background-color: var(--cream-50);
+    border: 1px solid var(--rose-300);
+    background-color: var(--rose-50);
     cursor: pointer;
     box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pergunta-resposta:hover,
+.pergunta-resposta.shadow{
+    border-color: var(--primary);
 }
 
 .pergunta{
@@ -546,10 +620,19 @@ iframe{
 ==========================
 */
 .cta{
+    --faixa: var(--deep);
     display: flex;
     flex-direction: column;
-    padding: var(--spacing);
+    padding: var(--spacing-xg) var(--spacing);
     text-align: justify;
+}
+
+.cta h2{
+    color: var(--accent);
+}
+
+.cta p{
+    color: var(--cream-100);
 }
 
 /*
@@ -600,9 +683,22 @@ footer{
     display: flex;
     flex-direction: column;
     gap: var(--spacing);
-    background-color: var(--cream-300);
+    background-color: var(--cream-200);
+    border-top: 1px solid var(--border);
     padding: var(--spacing);
-    color: var(--rose-100);
+    color: var(--text-soft);
+}
+
+footer h4{
+    color: var(--primary);
+}
+
+footer p{
+    color: var(--text-soft);
+}
+
+footer a:hover{
+    color: var(--primary);
 }
 
 footer .titulo{
