@@ -339,7 +339,7 @@ nav a:hover{
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: var(--spacing-m);
+    padding: var(--spacing);
     border: 1px solid var(--rose-200);
     border-top: 5px solid var(--accent);
     border-radius: var(--radius);
@@ -352,7 +352,7 @@ nav a:hover{
 }
 
 .card-numeros h3{
-    font-size: var(--spacing-xm);
+    font-size: var(--spacing-m);
     font-weight: 700;
     color: var(--primary);
 }
@@ -609,11 +609,41 @@ iframe{
     Galeria
 ==========================
 */
-.galeria{
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+.galeria-scroll {
+    width: 100%;
+    height: 500vh; /* mais alto = mais lento */
 }
 
+.galeria-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.galeria-track {
+    display: flex;
+    gap: 24px;
+    padding: 0;
+    will-change: transform;
+}
+
+.galeria-track img {
+    flex-shrink: 0;
+    width: 50vw;
+    height: 30vh;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+@media (min-width: 768px) {
+    .galeria-track img {
+        width: 40vw;
+        height: 70vh;
+    }
+}
 /*
 ==========================
     CTA
@@ -772,6 +802,7 @@ footer .direitos{
         display: flex;
         flex-direction: column;
         width: 100%;
+        padding-top: 0;
     }
 
     .social-info{

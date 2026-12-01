@@ -4,6 +4,8 @@ const btnAnterior = document.querySelector('.anterior');
 const btnProximo = document.querySelector('.proximo');
 const areaBolinhas = document.querySelector('.bolinhas');
 const perguntas = document.querySelectorAll(".pergunta-resposta");
+const galeria = document.querySelector('.galeria-scroll');
+const track = document.querySelector('.galeria-track');
 
 let atual = 0;
 
@@ -45,3 +47,17 @@ perguntas.forEach(pergunta => {
         }
     });
 });
+
+function atualizar() {
+    const rect = galeria.getBoundingClientRect();
+    const rolavel = galeria.offsetHeight - window.innerHeight;
+    const progresso = Math.min(Math.max(-rect.top / rolavel, 0), 1);
+    const maxX = track.scrollWidth - window.innerWidth;
+
+    track.style.transform = `translateX(${-progresso * maxX}px)`;
+}
+
+window.addEventListener('scroll', atualizar, { passive: true });
+window.addEventListener('resize', atualizar);
+window.addEventListener('load', atualizar);
+atualizar();
