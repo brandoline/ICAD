@@ -8,10 +8,6 @@ body{
     align-items: center;
 }
 
-header{
-    width: 100%;
-}
-
 main{
     max-width: 800px;
     padding: var(--spacing);
@@ -22,18 +18,12 @@ main{
     gap: var(--spacing);
 }
 
-footer{
-    width: 100%;
-}
-
-footer .direitos{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
 p{
     text-align: justify;
+}
+
+#navbar, #footer{
+    width: 100%;
 }
 
 .btn-accent{

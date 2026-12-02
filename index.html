@@ -11,27 +11,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,500;0,600;0,700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <nav>
-            <h2>ICAD</h2>
-            <ul>
-                <li><a href="#">Início</a></li>
-                <li><a href="#">Números de Emergências</a></li>
-                <li><a href="./pages/historia.html">História</a></li>
-                <li><a href="./pages/contribua.html">Contribua</a></li>
-                <li><a href="#">Contato</a></li>
-            </ul>
-            <ul class="nav-mobile ocultar">
-                <li><a href="#">Início</a></li>
-                <li><a href="#">Números de Emergências</a></li>
-                <li><a href="./pages/historia.html">História</a></li>
-                <li><a href="./pages/contribua.html">Contribua</a></li>
-                <li><a href="#">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
+    <div id="navbar"></div>
     <main>
-    <section class="hero" style="width: 90%;">
+    <section class="hero" id="hero" style="width: 90%;">
         <div class="carrossel">
             <div class="janela">
                 <div class="trilho">
@@ -201,7 +183,7 @@
                 </div>
             </div>
         </section>
-        <section class="cta container ">
+        <section class="cta container" id="cta">
             <h2>Instituto Corações de Algodão Doce</h2>
             <p>Curabitur tincidunt molestie dui, ut mollis lorem egestas sed. Ut non tincidunt dolor, cursus ullamcorper lacus. Donec ultricies blandit lectus, sit amet semper ex gravida non. Praesent dignissim elit sapien, vitae tincidunt velit luctus sed. Integer tempor egestas consectetur. Aenean id dignissim ante. Mauris neque libero, commodo non molestie eget, faucibus eu tortor. Maecenas faucibus libero quis quam eleifend eleifend.</p>
             <a href="" class="btn btn-accent"><img src="./assets/whatsapp-icon.svg" alt="WhatsApp" class="icon"> Entre em contato!</a>
@@ -213,21 +195,8 @@
             </div>
         </section>
     </main>
-    <footer>
-        <div class="titulo">
-                <h4>ICAD</h4>
-                <p>Brusque - SC, Arena Multiuso 29</p>
-            <div class="icons">
-                <a href=""><img src="./assets/icons/whatsapp.svg" alt="WhatsApp" class="icon"></a>
-                <a href=""><img src="./assets/icons/instagram.svg" alt="Instagram" class="icon"></a>
-                <a href=""><img src="./assets/icons/facebook.svg" alt="Facebook" class="icon"></a>
-            </div>
-        </div>
-        <div class="direitos">
-            <p>Instituto Corações de Algodão Doce @ Todos os direitos reservados 2026</p>
-            <p>Desenvolvido por <a href="#">Helen Brandão</a></p>
-        </div>
-    </footer>
+    <div id="footer"></div>
     <script src="./js/script.js"></script>
+    <script src="./js/componentes.js"></script>
 </body>
 </html>

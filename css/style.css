@@ -8,6 +8,14 @@ html{
     scroll-behavior: smooth;
 }
 
+main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: var(--spacing-xg);
+}
+
 .scrollable-element{
   scrollbar-width: thin;
 }
@@ -19,6 +27,7 @@ html{
 .ocultar{
     opacity: 0;
     visibility: hidden;
+    display: none;
 }
 
 .shadow{
@@ -184,6 +193,9 @@ a:focus-visible, button:focus-visible{
 }
 
 nav{
+    position: fixed;
+    top: 0;
+    width: 100%;
     display: flex;
     flex-direction: row;
     justify-content: space-around;
@@ -191,6 +203,11 @@ nav{
     background-color: var(--cream-50);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-md);
+    z-index: 5;
+}
+
+nav h2{
+    margin: var(--spacing-xs);
 }
 
 ul, li, a{
@@ -225,7 +242,7 @@ nav a:hover{
     flex-direction: column;
     align-items: center;
     justify-content: space-around;
-    min-height: 100dvh;
+    min-height: 70dvh;
     padding: var(--spacing);
     text-align: center;
 }
@@ -258,7 +275,7 @@ nav a:hover{
 }
 
 .slide img{
-    max-width: 100%;
+    max-width: 90%;
     height: auto;
 }
 
@@ -754,13 +771,15 @@ footer a{
 footer .titulo{
     display: flex;
     text-align: center;
+    align-items: center;
 }
 
 footer .direitos{
     width: 100%;
-    text-align: center;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: var(--spacing-s);
 }
 
@@ -769,11 +788,8 @@ footer .direitos{
         width: 800px;
     }
 
-    main{
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
+    .hero{
+        min-height: 100dvh;
     }
 
     h1{
