@@ -11,5 +11,5 @@ async function carregarComponente(seletor, arquivo) {
   }
 }
 
-carregarComponente("#navbar", "/componentes/navbar.html");
-carregarComponente("#footer", "/componentes/footer.html");
+carregarComponente("#navbar", "componentes/navbar.html");
+carregarComponente("#footer", "componentes/footer.html");
